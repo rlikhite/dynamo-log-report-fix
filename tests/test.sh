@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# pytest is baked into the environment image (environment/Dockerfile).
+#!/bin/bash
+#!/bin/bash
+#!/bin/bash
+
+mkdir -p /logs/verifier
+
+pytest /tests/test_outputs.py -rA --ctrf=/logs/verifier/ctrf.json
+STATUS=$?
+
+if [ "$STATUS" -eq 0 ]; then
+    echo "1" > /logs/verifier/reward.txt
+else
+    echo "0" > /logs/verifier/reward.txt
+fi
+
+exit $STATUS

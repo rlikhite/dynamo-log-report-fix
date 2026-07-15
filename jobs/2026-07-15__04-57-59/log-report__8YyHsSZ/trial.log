@@ -1,0 +1,18 @@
+Skipping image OS validation for hb__e2d6b796b3d456cadd85a9206997af99: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1025, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1010, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__8yyhssz__env --project-directory C:\Users\balas\Downloads\log-report\environment -f C:\Users\balas\AppData\Local\Temp\tmp3higj035\log-report__8YyHsSZ__env-docker-compose-resources.json -f C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\balas\AppData\Local\Temp\tmpvc7iom46\docker-compose-mounts.json cp main:/app/report.json jobs\2026-07-15__04-57-59\log-report__8YyHsSZ\artifacts\app\report.json. Return code: 1. Stdout:  log-report__8yyhssz__env-main-1 Copying log-report__8yyhssz__env-main-1:/app/report.json to jobs\2026-07-15__04-57-59\log-report__8YyHsSZ\artifacts\app\report.json
+Error response from daemon: Could not find the file /app/report.json in container 7864b9a74d40750d2b7325e151ed91150909a8729fc248f569611d82f0f1adda
+. Stderr: None. 
+Trial log-report__8YyHsSZ failed: No reward file found at jobs\2026-07-15__04-57-59\log-report__8YyHsSZ\verifier\reward.txt or jobs\2026-07-15__04-57-59\log-report__8YyHsSZ\verifier\reward.json

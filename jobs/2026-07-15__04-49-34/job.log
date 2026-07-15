@@ -1,0 +1,93 @@
+Trial log-report__Jn6JLkv failed: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__jn6jlkv__env --project-directory C:\Users\balas\Downloads\log-report\environment -f C:\Users\balas\AppData\Local\Temp\tmp1qg97123\log-report__Jn6JLkv__env-docker-compose-resources.json -f C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\balas\AppData\Local\Temp\tmpm8yr8q24\docker-compose-mounts.json build. Return code: 1. Stdout:  Image log-report__jn6jlkv__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 583B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 30B
+#2 transferring dockerfile: 399B done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG python:3.12-slim@sha256:<PINNED_DIGEST> results in empty or invalid base image name (line 11)
+#2 DONE 0.0s
+Dockerfile:11
+
+--------------------
+
+   9 |     
+
+  10 |     
+
+  11 | >>> FROM python:3.12-slim@sha256:<PINNED_DIGEST>
+
+  12 |     
+
+  13 |     RUN pip install --no-cache-dir \
+
+--------------------
+
+failed to solve: failed to parse stage name "python:3.12-slim@sha256:<PINNED_DIGEST>": invalid reference format
+
+. Stderr: None. 
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 350, in run
+    await self._prepare()
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 379, in _prepare
+    await self._setup_agent_environment()
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1097, in _setup_agent_environment
+    await self._start_agent_environment()
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\trial.py", line 1103, in _start_agent_environment
+    await asyncio.wait_for(
+  File "C:\Users\balas\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\asyncio\tasks.py", line 520, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 865, in start
+    await self._run_docker_compose_command(["build"])
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__jn6jlkv__env --project-directory C:\Users\balas\Downloads\log-report\environment -f C:\Users\balas\AppData\Local\Temp\tmp1qg97123\log-report__Jn6JLkv__env-docker-compose-resources.json -f C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\balas\AppData\Local\Temp\tmpm8yr8q24\docker-compose-mounts.json build. Return code: 1. Stdout:  Image log-report__jn6jlkv__env-main Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 583B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 30B
+#2 transferring dockerfile: 399B done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG python:3.12-slim@sha256:<PINNED_DIGEST> results in empty or invalid base image name (line 11)
+#2 DONE 0.0s
+Dockerfile:11
+
+--------------------
+
+   9 |     
+
+  10 |     
+
+  11 | >>> FROM python:3.12-slim@sha256:<PINNED_DIGEST>
+
+  12 |     
+
+  13 |     RUN pip install --no-cache-dir \
+
+--------------------
+
+failed to solve: failed to parse stage name "python:3.12-slim@sha256:<PINNED_DIGEST>": invalid reference format
+
+. Stderr: None. 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\trial\artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1025, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 1010, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+  File "C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__jn6jlkv__env --project-directory C:\Users\balas\Downloads\log-report\environment -f C:\Users\balas\AppData\Local\Temp\tmp1qg97123\log-report__Jn6JLkv__env-docker-compose-resources.json -f C:\Users\balas\AppData\Roaming\uv\tools\harbor\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\balas\AppData\Local\Temp\tmpm8yr8q24\docker-compose-mounts.json cp main:/app/report.json jobs\2026-07-15__04-49-34\log-report__Jn6JLkv\artifacts\app\report.json. Return code: 1. Stdout: no container found for service "main"
+. Stderr: None. 
+Not retrying trial because the maximum number of retries has been reached
